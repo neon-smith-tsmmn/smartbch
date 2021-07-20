@@ -1,3 +1,5 @@
+// +build !params_testnet
+
 package param
 
 //FILE: consensus configurable params collected here!
@@ -23,6 +25,7 @@ const (
 	// epoch params
 	StakingMinVotingPercentPerEpoch        int   = 10 //10 percent in StakingNumBlocksInEpoch, like 2016 / 10 = 201
 	StakingMinVotingPubKeysPercentPerEpoch int   = 34 //34 percent in active validators,
-	StakingNumBlocksInEpoch                int64 = 30
-	StakingEpochSwitchDelay                int64 = 3*10 + 10
+	StakingNumBlocksInEpoch                int64 = 2016
+	StakingEpochSwitchDelay                int64 = 600 * 2016 / 20 // 5% time of an epoch
+	StakingMaxValidatorCount               int   = 50
 )
