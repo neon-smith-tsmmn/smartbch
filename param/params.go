@@ -1,13 +1,14 @@
-//go:build !params_testnet
-// +build !params_testnet
+//go:build !params_testnet && !params_amber
+// +build !params_testnet,!params_amber
 
 package param
 
 //FILE: consensus configurable params collected here!
 const (
 	/**app consensus params**/
-	BlockMaxBytes int64 = 4 * 1024 * 1024 // 4MB
-	BlockMaxGas   int64 = 1_000_000_000   //1Billion
+	BlockMaxBytes      int64  = 4 * 1024 * 1024 // 4MB
+	BlockMaxGas        int64  = 1_000_000_000   // 1Billion
+	DefaultMinGasPrice uint64 = 10_000_000_000  // 10gwei
 
 	/**ebp consensus params**/
 	EbpExeRoundCount int = 200
@@ -33,4 +34,7 @@ const (
 	// ccEpoch params
 	BlocksInCCEpoch    int64 = 7
 	CCEpochSwitchDelay int64 = 3 * 20 / 20
+
+	// network params
+	IsAmber bool = false
 )
